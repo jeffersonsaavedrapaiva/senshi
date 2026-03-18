@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regulamento de Competição – Academia Senshi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #8B0000;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --black: #0A0A0A;
+    --charcoal: #1A1A1A;
+    --gray-dark: #2A2A2A;
+    --gray-mid: #3D3D3D;
+    --gray-light: #8A8A8A;
+    --off-white: #F5F0E8;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'Noto Serif', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 70% 40%, rgba(200,16,46,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 80%, rgba(212,160,23,0.10) 0%, transparent 50%),
+      linear-gradient(160deg, #0A0A0A 0%, #1A0A0A 50%, #0A0A0A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '空手道';
+    position: absolute;
+    font-size: clamp(120px, 25vw, 280px);
+    font-family: serif;
+    color: rgba(200,16,46,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(212,160,23,0.4);
+    background: rgba(212,160,23,0.06);
+    padding: 6px 20px;
+    border-radius: 2px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before, .hero-badge::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s 0.15s ease both;
+  }
+
+  .hero h1 .line-red { color: var(--red); display: block; }
+  .hero h1 .line-white { color: var(--white); display: block; }
+
+  .hero-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(14px, 2.5vw, 20px);
+    font-weight: 500;
+    color: var(--gray-light);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px auto;
+    width: min(500px, 90%);
+    animation: fadeDown 0.8s 0.45s ease both;
+  }
+
+  .hero-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .hero-divider i { color: var(--gold); font-size: 14px; }
+
+  .hero-intro {
+    max-width: 620px;
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    animation: fadeDown 0.8s 0.6s ease both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-light);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeDown 1s 1s ease both;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.5s ease-in-out infinite;
+  }
+
+  /* ─── NAV ─── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid rgba(200,16,46,0.3);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    flex-shrink: 0;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--white);
+    background: rgba(200,16,46,0.15);
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 24px;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  .section-intro {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.65);
+    max-width: 600px;
+    margin-bottom: 56px;
+  }
+
+  /* ─── SEPARADOR ─── */
+  .sep {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,16,46,0.3), rgba(212,160,23,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ─── CATEGORIAS CARDS ─── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-bottom: 24px;
+  }
+
+  .cat-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,16,46,0.3);
+  }
+
+  .cat-card:hover::before { transform: scaleX(1); }
+
+  .cat-age {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .cat-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .cat-rule {
+    display: inline-block;
+    background: rgba(200,16,46,0.15);
+    border: 1px solid rgba(200,16,46,0.3);
+    color: var(--red);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .cat-time {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .cat-time-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    color: var(--gray-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cat-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cat-items li {
+    font-size: 13px;
+    color: rgba(245,240,232,0.7);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .cat-items li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  .cat-tag-obrig {
+    color: var(--gold-light);
+    font-weight: 600;
+    font-size: 11px;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* ─── EQUIPE ─── */
+  .equipe-box {
+    background: linear-gradient(135deg, rgba(200,16,46,0.08), rgba(212,160,23,0.05));
+    border: 1px solid rgba(200,16,46,0.25);
+    border-left: 4px solid var(--red);
+    padding: 32px 36px;
+    border-radius: 2px;
+    margin-top: 32px;
+  }
+
+  .equipe-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .equipe-item { }
+
+  .equipe-item .label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+
+  .equipe-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.75);
+  }
+
+  /* ─── PONTUAÇÃO ─── */
+  .points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+
+  .point-card {
+    background: var(--charcoal);
+    padding: 36px 32px;
+    border: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .point-card:hover { border-color: rgba(212,160,23,0.3); }
+
+  .point-card .pt-value {
+    font-family: 'Cinzel', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .point-card.ippon .pt-value { color: var(--gold); }
+  .point-card.wazari .pt-value { color: rgba(212,160,23,0.5); }
+
+  .point-card .pt-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 24px;
+  }
+
+  .point-card .pt-list {
+    list-style: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .point-card .pt-list li {
+    font-size: 14px;
+    color: rgba(245,240,232,0.7);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .point-card.ippon .pt-list li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 8px;
+    top: 5px;
+  }
+
+  .point-card.wazari .pt-list li::before {
+    content: '○';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 8px;
+    top: 5px;
+  }
+
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 2px;
+    margin-top: 32px;
+  }
+
+  .zone-pill {
+    background: var(--gray-dark);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 16px;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(245,240,232,0.7);
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .zone-pill:hover {
+    background: rgba(200,16,46,0.15);
+    color: var(--white);
+  }
+
+  /* ─── PENALIDADES ─── */
+  .pen-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .pen-step {
+    flex: 1;
+    min-width: 160px;
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 28px 24px;
+    position: relative;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .pen-step:hover { background: rgba(200,16,46,0.08); }
+
+  .pen-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 18px;
+    z-index: 2;
+    background: var(--black);
+    padding: 4px;
+  }
+
+  .pen-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gray-light);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .pen-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .pen-step:nth-child(3) .pen-name { color: var(--red); }
+
+  .pen-desc {
+    font-size: 12px;
+    color: var(--gray-light);
+    line-height: 1.5;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .faltas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 32px;
+  }
+
+  .falta-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 24px 20px;
+  }
+
+  .falta-cat {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .falta-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .falta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .falta-list li {
+    font-size: 13px;
+    color: rgba(245,240,232,0.65);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .falta-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ─── KATA ─── */
+  .kata-table-wrap {
+    overflow-x: auto;
+    margin: 32px 0;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .kata-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 600px;
+  }
+
+  .kata-table th {
+    background: var(--gray-dark);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+
+  .kata-table td {
+    padding: 14px 20px;
+    color: rgba(245,240,232,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .kata-table tr:hover td { background: rgba(200,16,46,0.06); }
+
+  .kata-table .kd-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+  }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+
+  .score-pip {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--charcoal);
+    color: var(--gray-light);
+    transition: all 0.2s;
+  }
+
+  .score-pip.low { background: rgba(200,16,46,0.15); color: var(--red); border-color: rgba(200,16,46,0.3); }
+  .score-pip.mid { background: rgba(212,160,23,0.08); color: var(--gold); border-color: rgba(212,160,23,0.2); }
+  .score-pip.high { background: rgba(212,160,23,0.2); color: var(--gold-light); border-color: rgba(212,160,23,0.4); font-size: 15px; }
+
+  .score-legend {
+    display: flex;
+    gap: 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .score-legend span { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.low { background: var(--red); }
+  .dot.mid { background: var(--gold); }
+  .dot.high { background: var(--gold-light); }
+
+  .estilos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .estilo-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid rgba(212,160,23,0.35);
+    color: var(--gold);
+    background: rgba(212,160,23,0.05);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .estilo-tag:hover { background: rgba(212,160,23,0.12); }
+
+  /* ─── QUESTIONAMENTO ─── */
+  .quest-card {
+    background: linear-gradient(135deg, var(--charcoal), rgba(200,16,46,0.05));
+    border: 1px solid rgba(200,16,46,0.2);
+    padding: 40px 36px;
+    border-left: 4px solid var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .quest-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .quest-card p, .quest-card li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .quest-card ul { list-style: none; padding: 0; }
+  .quest-card ul li { padding-left: 20px; position: relative; margin-bottom: 8px; }
+  .quest-card ul li::before { content: '◆'; position: absolute; left: 0; color: var(--gold); font-size: 8px; top: 6px; }
+
+  .taxa-highlight {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--red);
+    font-weight: 700;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.3);
+    padding: 8px 24px;
+    margin: 12px 0;
+  }
+
+  /* ─── UNIFORMES ─── */
+  .unif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2px;
+  }
+
+  .unif-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 28px 24px;
+  }
+
+  .unif-card h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .unif-card .subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .unif-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .unif-card li { font-size: 13px; color: rgba(245,240,232,0.7); padding-left: 16px; position: relative; line-height: 1.5; }
+  .unif-card li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 3px; }
+
+  /* ─── ALERT BOX ─── */
+  .alert-box {
+    background: rgba(200,16,46,0.08);
+    border: 1px solid rgba(200,16,46,0.3);
+    border-left: 4px solid var(--red);
+    padding: 20px 24px;
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  .alert-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .alert-box strong { color: var(--red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(200,16,46,0.2);
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .footer-inner { max-width: 600px; margin: 0 auto; }
+
+  footer .logo-name {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  footer .logo-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--gray-light);
+    line-height: 1.7;
+  }
+
+  footer .kanji {
+    font-size: 36px;
+    color: rgba(200,16,46,0.4);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  footer .fed-ref {
+    margin-top: 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .points-grid { grid-template-columns: 1fr; }
+    .pen-flow { flex-direction: column; }
+    .pen-step:not(:last-child)::after { content: '↓'; right: unset; bottom: -14px; top: unset; left: 50%; transform: translateX(-50%); }
+    .pen-step { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">Academia Senshi &nbsp;·&nbsp; Fundada em 2015</div>
+  <h1>
+    <span class="line-red">Regulamento</span>
+    <span class="line-white">de Competição</span>
+  </h1>
+  <p class="hero-subtitle">Guia para pais e responsáveis de atletas — Temporada 2026</p>
+
+  <div class="hero-divider">
+    <span></span>
+    <i>⬡</i>
+    <span></span>
+  </div>
+
+  <p class="hero-intro">
+    Este guia reúne todas as regras da Federação Esportiva e Educacional Paraense de Karatê (FEEPK), 
+    adaptadas para facilitar o entendimento de pais e responsáveis. 
+    Fique por dentro dos equipamentos obrigatórios, tempos de luta e critérios de pontuação.
+  </p>
+
+  <div class="scroll-hint">
+    <span>Role para ver</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── NAV ── -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <span class="nav-logo">Senshi 空手道</span>
+    <ul class="nav-links">
+      <li><a href="#categorias">Categorias</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#pontuacao">Pontuação</a></li>
+      <li><a href="#penalidades">Penalidades</a></li>
+      <li><a href="#kata">Kata</a></li>
+      <li><a href="#uniformes">Uniformes</a></li>
+      <li><a href="#protesto">Questionamento</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ── CATEGORIAS KUMITE ── -->
+<section id="categorias">
+  <div class="section">
+    <p class="section-label reveal">Kumite Individual</p>
+    <h2 class="section-title reveal">Categorias & Tempo de Luta</h2>
+    <p class="section-intro reveal">Cada faixa etária tem regras, materiais obrigatórios e tempos específicos. Confira abaixo a categoria do seu atleta.</p>
+
+    <div class="categories-grid">
+
+      <!-- Até 11 anos -->
+      <div class="cat-card reveal">
+        <div class="cat-age">≤ 11</div>
+        <div class="cat-name">Anos — Todas as Faixas</div>
+        <div class="cat-rule">Shobu Ippon</div>
+        <div class="cat-time">1 minuto</div>
+        <div class="cat-time-label">de luta</div>
+        <ul class="cat-items">
+          <li><span class="cat-tag-obrig">Obrigatório</span> Capacete (branco, vermelho ou preto)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Plexo (interno ou externo)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Luva de Competição (vermelha)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Pé e Canela</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Coquilha</li>
+          <li>Protetor Bucal (opcional)</li>
+          <li>Faixa de Competição (vermelha/branca)</li>
+          <li>Golpe Jodan é permitido nesta categoria</li>
+        </ul>
+      </div>
+
+      <!-- 12 a 17 anos -->
+      <div class="cat-card reveal">
+        <div class="cat-age">12–17</div>
+        <div class="cat-name">Anos — Todas as Faixas</div>
+        <div class="cat-rule">Shobu Nihon</div>
+        <div class="cat-time">2 minutos</div>
+        <div class="cat-time-label">de luta</div>
+        <ul class="cat-items">
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Plexo (interno ou externo)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Luva de Competição (vermelha)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor Bucal</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Pé e Canela</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Coquilha</li>
+          <li>Faixa de Competição (vermelha/branca)</li>
+          <li>Golpe Jodan é permitido nesta categoria</li>
+        </ul>
+      </div>
+
+      <!-- 18 a 39 anos -->
+      <div class="cat-card reveal">
+        <div class="cat-age">18–39</div>
+        <div class="cat-name">Anos</div>
+        <div class="cat-rule">Shobu Sambom</div>
+        <div class="cat-time">2 min (Novos) &nbsp;|&nbsp; 2–3 min (Veteranos)</div>
+        <div class="cat-time-label">Veteranos: 3 min em semi e final</div>
+        <ul class="cat-items">
+          <li><span class="cat-tag-obrig">Obrigatório</span> Luva de Competição (vermelha)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor Bucal</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Pé e Canela</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Coquilha</li>
+          <li>Faixa de Competição (vermelha/branca)</li>
+        </ul>
+      </div>
+
+      <!-- Master 40+ -->
+      <div class="cat-card reveal">
+        <div class="cat-age">40+</div>
+        <div class="cat-name">Anos — Master</div>
+        <div class="cat-rule">Shobu Nihon</div>
+        <div class="cat-time">2 minutos</div>
+        <div class="cat-time-label">de luta</div>
+        <ul class="cat-items">
+          <li><span class="cat-tag-obrig">Obrigatório</span> Luva de Competição (vermelha)</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor Bucal</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Protetor de Pé e Canela</li>
+          <li><span class="cat-tag-obrig">Obrigatório</span> Coquilha</li>
+          <li>Faixa de Competição (vermelha/branca)</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="alert-box reveal">
+      <span class="alert-icon">⚠</span>
+      <p><strong>Atenção:</strong> O karatê-gi (kimono) deve ser <strong>branco e sem marcas</strong>, admitindo apenas o logotipo oficial. Na modalidade kumite, o atleta usa <strong>faixa vermelha (AKA)</strong> ou <strong>faixa branca (SHIRO)</strong> fornecida pela organização — o uso da faixa de graduação é <strong>proibido</strong> no kumite.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── EQUIPE ── -->
+<section id="equipe">
+  <div class="section">
+    <p class="section-label reveal">Kumite Coletivo</p>
+    <h2 class="section-title reveal">Equipe & Dupla por Revezamento</h2>
+    <p class="section-intro reveal">Nas categorias coletivas, os atletas podem realizar trocas durante o combate, seguindo regras específicas de substituição.</p>
+
+    <div class="equipe-box reveal">
+      <h3>Como funciona o revezamento</h3>
+      <p style="font-size:15px;line-height:1.8;color:rgba(245,240,232,0.75);">
+        Em todas as categorias de kumite por equipe ou dupla, adota-se a modalidade de revezamento. Os atletas podem solicitar a troca a qualquer momento da luta, mediante mão levantada e pedido verbal claro ao árbitro central.
+      </p>
+
+      <div class="equipe-grid">
+        <div class="equipe-item">
+          <div class="label">Tempo mínimo em combate</div>
+          <p>Após a substituição, o atleta que entrar deve permanecer em luta por <strong>no mínimo 30 segundos</strong> antes de nova troca ser autorizada.</p>
+        </div>
+        <div class="equipe-item">
+          <div class="label">Tempo de Luta — Feminino</div>
+          <p><strong>3 minutos</strong> (Shobu Sambom)</p>
+        </div>
+        <div class="equipe-item">
+          <div class="label">Tempo de Luta — Masculino</div>
+          <p><strong>4 minutos</strong> (Shobu Sambom)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── PONTUAÇÃO ── -->
+<section id="pontuacao">
+  <div class="section">
+    <p class="section-label reveal">Sistema de Pontos</p>
+    <h2 class="section-title reveal">Pontuação no Kumite</h2>
+    <p class="section-intro reveal">O kumite utiliza dois tipos de pontuação, concedidos conforme a técnica executada e a zona atingida.</p>
+
+    <div class="points-grid reveal">
+      <div class="point-card ippon">
+        <div class="pt-value">IPPON</div>
+        <div class="pt-name">1 Ponto completo</div>
+        <ul class="pt-list">
+          <li>Chute Jodan (cabeça)</li>
+          <li>Técnica de Ashi Barai seguida de técnica válida em até 3 segundos</li>
+          <li>Técnica válida com o oponente de costas</li>
+        </ul>
+      </div>
+      <div class="point-card wazari">
+        <div class="pt-value">WAZARI</div>
+        <div class="pt-name">Meio ponto</div>
+        <ul class="pt-list">
+          <li>Jodan-zuki (soco na cabeça)</li>
+          <li>Chudan-zuki (soco no tronco)</li>
+          <li>Uchi (golpe com braço)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label reveal" style="margin-top:40px;">Zonas Pontuáveis</p>
+    <div class="zones-grid reveal">
+      <div class="zone-pill">Cabeça (lateral)</div>
+      <div class="zone-pill">Face</div>
+      <div class="zone-pill">Abdômen</div>
+      <div class="zone-pill">Peito</div>
+      <div class="zone-pill">Costas*</div>
+      <div class="zone-pill">Zona Lateral</div>
+    </div>
+
+    <div class="alert-box reveal" style="margin-top:24px;">
+      <span class="alert-icon">ℹ</span>
+      <p>* Costas: exceto a região cervical (nuca). &nbsp;|&nbsp; Técnicas abaixo da cintura pontuam apenas acima do púbis. &nbsp;|&nbsp; A garganta é zona pontuável, mas o <strong>contato direto é proibido</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── PENALIDADES ── -->
+<section id="penalidades">
+  <div class="section">
+    <p class="section-label reveal">Infrações & Sanções</p>
+    <h2 class="section-title reveal">Faltas e Penalidades</h2>
+    <p class="section-intro reveal">As penalidades seguem uma progressão gradual. Conhecer as faltas ajuda o atleta a competir com segurança e respeito.</p>
+
+    <div class="pen-flow reveal">
+      <div class="pen-step">
+        <div class="pen-num">Nível 1</div>
+        <div class="pen-name">Advertência</div>
+        <div class="pen-desc">Aviso formal sem pontuação cedida ao adversário</div>
+      </div>
+      <div class="pen-step">
+        <div class="pen-num">Nível 2</div>
+        <div class="pen-name">Hansoku Chui</div>
+        <div class="pen-desc">Advertência grave — pode implicar ponto para o adversário</div>
+      </div>
+      <div class="pen-step">
+        <div class="pen-num">Nível 3</div>
+        <div class="pen-name">Hansoku</div>
+        <div class="pen-desc">Desclassificação imediata do atleta</div>
+      </div>
+    </div>
+
+    <div class="faltas-grid reveal">
+      <div class="falta-card">
+        <div class="falta-cat">Categoria 1</div>
+        <div class="falta-name">Atenai</div>
+        <ul class="falta-list">
+          <li>Contato excessivo com o adversário</li>
+        </ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">Categoria 2</div>
+        <div class="falta-name">Diversas Infrações</div>
+        <ul class="falta-list">
+          <li>Jogai — sair da área de combate</li>
+          <li>Simulação de lesão</li>
+          <li>Empurrar adversário para fora da área</li>
+          <li>Ataques proibidos</li>
+          <li>Provocação</li>
+          <li>Segurar o kimono do adversário</li>
+        </ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">Categoria 3</div>
+        <div class="falta-name">Mubobi</div>
+        <ul class="falta-list">
+          <li>Atitude ou técnica desprotegida e arriscada durante o combate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert-box reveal" style="margin-top:32px;">
+      <span class="alert-icon">🚨</span>
+      <p><strong>Shinkaku — Caso Grave:</strong> O Shinkaku implica desclassificação imediata e expulsão do evento, com <strong>suspensão automática de 1 ano</strong> em todos os campeonatos e eventos oficiais da Federação. Sua aplicação exige a presença do Diretor de Arbitragem e do Presidente da Federação.</p>
+    </div>
+
+    <div class="alert-box reveal" style="margin-top:12px; border-left-color: var(--gold);">
+      <span class="alert-icon">📋</span>
+      <p><strong>Desclassificação automática</strong> para o atleta que: não apresentar o termo de responsabilidade, usar adornos ou objetos proibidos, ou descumprir normas de segurança. A partir dos 12 anos, a responsabilidade é do <strong>técnico</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── KATA ── -->
+<section id="kata">
+  <div class="section">
+    <p class="section-label reveal">Kata</p>
+    <h2 class="section-title reveal">Regulamento de Kata</h2>
+    <p class="section-intro reveal">Na modalidade Kata, o atleta executa sequências de movimentos pré-estabelecidos. A avaliação segue critérios técnicos e artísticos específicos.</p>
+
+    <p class="section-label reveal" style="margin-bottom:12px;">Sistema de Notas (Tenso)</p>
+    <div class="score-legend reveal">
+      <span><span class="dot low"></span> Nota Baixa (7,5–7,7)</span>
+      <span><span class="dot mid"></span> Nota Regular (7,8–8,1)</span>
+      <span><span class="dot high"></span> Boa / Excelente (8,2–8,5)</span>
+    </div>
+    <div class="score-bar reveal">
+      <div class="score-pip low">7,5</div>
+      <div class="score-pip low">7,6</div>
+      <div class="score-pip low">7,7</div>
+      <div class="score-pip mid">7,8</div>
+      <div class="score-pip mid">7,9</div>
+      <div class="score-pip mid">8,0</div>
+      <div class="score-pip mid">8,1</div>
+      <div class="score-pip high">8,2</div>
+      <div class="score-pip high">8,3</div>
+      <div class="score-pip high">8,4</div>
+      <div class="score-pip high">8,5</div>
+    </div>
+    <p style="font-size:12px;color:var(--gray-light);font-family:'Rajdhani',sans-serif;letter-spacing:1px;margin-top:8px;">Nota 7,0 = Desclassificação &nbsp;|&nbsp; Nota 9,0 = Fictícia (não atribuída)</p>
+
+    <div class="kata-table-wrap reveal" style="margin-top:40px;">
+      <table class="kata-table">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Rodadas</th>
+            <th>Tipo de Kata</th>
+            <th>Observações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Novos (todas as faixas)</td>
+            <td>1 rodada única</td>
+            <td>Shitei Kata</td>
+            <td>Independente do número de inscritos</td>
+          </tr>
+          <tr>
+            <td>Faixas Brancas</td>
+            <td>1 rodada</td>
+            <td>Shitei Kata<br><span class="kd-label">(5 Heians + Tekki Shodan)</span></td>
+            <td>Atleta pode repetir o Kata</td>
+          </tr>
+          <tr>
+            <td>Faixas Pretas</td>
+            <td>2 rodadas (se 8+ inscritos)</td>
+            <td>Fase classif.: Shitei Kata<br>Fase final: Tokui Kata</td>
+            <td>Não pode repetir o Kata</td>
+          </tr>
+          <tr>
+            <td>Veteranos (até 7 inscritos)</td>
+            <td>1 rodada</td>
+            <td>Tokui Kata</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Veteranos (8+ inscritos)</td>
+            <td>2 rodadas</td>
+            <td>1ª: Sentei Kata (classifica 4)<br>Final: Tokui Kata</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Neurodivergente</td>
+            <td>Conforme categoria</td>
+            <td>Adaptado</td>
+            <td>O técnico pode contar os movimentos e dar comandos ao atleta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="section-label reveal" style="margin-top:40px;margin-bottom:12px;">Estilos Reconhecidos pela FEEPK</p>
+    <div class="estilos-grid reveal">
+      <span class="estilo-tag">Shito-Ryu</span>
+      <span class="estilo-tag">Goju-Ryu</span>
+      <span class="estilo-tag">Wado-Ryu</span>
+      <span class="estilo-tag">Shorin-Ryu</span>
+      <span class="estilo-tag">Gense-Ryu</span>
+      <span class="estilo-tag">Shotokan</span>
+    </div>
+
+    <p class="section-label reveal" style="margin-top:40px;margin-bottom:12px;">Critérios de Avaliação</p>
+    <div class="faltas-grid reveal">
+      <div class="falta-card">
+        <div class="falta-cat">I</div>
+        <div class="falta-name">Bunkai</div>
+        <ul class="falta-list"><li>Aplicação prática das técnicas do Kata</li></ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">II</div>
+        <div class="falta-name">Kime</div>
+        <ul class="falta-list"><li>Foco e tensão no momento de aplicação das técnicas</li></ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">III</div>
+        <div class="falta-name">Linhagem</div>
+        <ul class="falta-list"><li>Fidelidade ao estilo e tradição do Kata</li></ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">IV</div>
+        <div class="falta-name">Dachi</div>
+        <ul class="falta-list"><li>Qualidade e estabilidade das posturas</li></ul>
+      </div>
+      <div class="falta-card">
+        <div class="falta-cat">V</div>
+        <div class="falta-name">Kihon</div>
+        <ul class="falta-list"><li>Execução correta das técnicas básicas</li></ul>
+      </div>
+    </div>
+
+    <div class="alert-box reveal" style="margin-top:24px; border-left-color:var(--gold);">
+      <span class="alert-icon">ℹ</span>
+      <p>Na categoria Kata, o atleta <strong>pode usar sua faixa de graduação</strong> durante a apresentação. O atleta também pode mudar de estilo de kata durante a competição.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── UNIFORMES ── -->
+<section id="uniformes">
+  <div class="section">
+    <p class="section-label reveal">Vestimenta Oficial</p>
+    <h2 class="section-title reveal">Uniformes e Apresentação</h2>
+    <p class="section-intro reveal">Todos os participantes devem utilizar o uniforme oficial. O descumprimento desta norma pode gerar desclassificação.</p>
+
+    <div class="unif-grid reveal">
+      <div class="unif-card">
+        <h4>Competidores</h4>
+        <div class="subtitle">Karatê-gi</div>
+        <ul>
+          <li>Kimono branco, sem marcas</li>
+          <li>Apenas logotipo oficial é permitido</li>
+          <li>Kumite: faixa vermelha (AKA) ou branca (SHIRO)</li>
+          <li>Proibido usar faixa de graduação no kumite</li>
+          <li>Kata: permitido usar faixa de graduação</li>
+        </ul>
+      </div>
+      <div class="unif-card">
+        <h4>Técnicos / Professores</h4>
+        <div class="subtitle">Vestimenta obrigatória</div>
+        <ul>
+          <li>Calça comprida</li>
+          <li>Camisa de manga curta</li>
+          <li>Calçado fechado</li>
+          <li>Pulseira de identificação da Federação (visível)</li>
+          <li><strong>Proibido</strong> usar calça de kimono na área de instrução</li>
+        </ul>
+      </div>
+      <div class="unif-card">
+        <h4>Área de Competição</h4>
+        <div class="subtitle">Especificações do Koto</div>
+        <ul>
+          <li>Superfície lisa, regular e livre de obstáculos</li>
+          <li>Dimensão mínima: 6m × 6m</li>
+          <li>Dimensão máxima: 8m × 8m</li>
+          <li>Piso obrigatoriamente tatamado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ── QUESTIONAMENTO ── -->
+<section id="protesto">
+  <div class="section">
+    <p class="section-label reveal">Recursos</p>
+    <h2 class="section-title reveal">Questionamento e Protesto Oficial</h2>
+    <p class="section-intro reveal">Em caso de discordância com uma decisão arbitral, existe um procedimento oficial para contestação.</p>
+
+    <div class="quest-card reveal">
+      <h3>🃏 Cartão de Questionamento Técnico</h3>
+      <ul>
+        <li>Cada técnico tem direito a <strong>1 cartão de questionamento por luta</strong></li>
+        <li>Pode ser usado a qualquer momento, com solicitação clara e imediata ao árbitro</li>
+        <li>Se o questionamento for <strong>procedente</strong>: o técnico mantém o direito a novo questionamento na mesma luta</li>
+        <li>Se o questionamento for <strong>indeferido</strong>: o técnico perde o direito a novos questionamentos no restante do combate</li>
+      </ul>
+    </div>
+
+    <div class="quest-card reveal" style="border-left-color: var(--red);">
+      <h3>📜 Protesto Formal</h3>
+      <p>Somente pode ser apresentado por: Presidente da Associação, professor responsável, técnico credenciado ou representante oficial da equipe.</p>
+      <br>
+      <p>O protesto deve ser apresentado <strong>imediatamente após o fato</strong>, acompanhado de prova documental ou audiovisual, e somente é aceito enquanto a categoria ainda estiver em andamento no Koto.</p>
+      <br>
+      <p>Taxa de formalização:</p>
+      <div class="taxa-highlight">R$ 840,00</div>
+      <p style="margin-top:8px;font-size:13px;color:var(--gray-light);">O valor é restituído caso o protesto seja julgado procedente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <span class="kanji">空手道</span>
+    <div class="logo-name">Academia Senshi</div>
+    <div class="logo-sub">De Artes Marciais &nbsp;·&nbsp; Fundada em 08/01/2015</div>
+    <p>Este guia é baseado no Regulamento de Competição da Federação Esportiva e Educacional Paraense de Karatê (FEEPK), atualizado em 22 de janeiro de 2026. Em caso de dúvidas, consulte o professor responsável da academia.</p>
+    <p class="fed-ref">FEEPK — CNPJ 18.340.977/0001-13 &nbsp;·&nbsp; Regulamento em vigor desde 22/01/2026</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.categories-grid, .faltas-grid, .zones-grid, .equipe-grid, .unif-grid, .estilos-grid').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      if (child.classList.contains('reveal')) {
+        child.style.transitionDelay = `${i * 0.08}s`;
+      }
+    });
+  });
+</script>
+</body>
+</html>
